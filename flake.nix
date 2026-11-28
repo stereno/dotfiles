@@ -89,6 +89,12 @@
 
       formatter.${system} = pkgs.nixfmt-tree;
 
+      packages.${system}.installer-iso =
+        (nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [ ./modules/installer-iso.nix ];
+        }).config.system.build.isoImage;
+
       nixosConfigurations.dev = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
