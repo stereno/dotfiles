@@ -1,0 +1,42 @@
+{ modulesPath, ... }:
+
+{
+  imports = [
+    (modulesPath + "/profiles/qemu-guest.nix")
+    ../../modules/root-ssh-key.nix
+    ./disko.nix
+  ];
+
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    efiInstallAsRemovable = true;
+    devices = [ "/dev/vda" ];
+  };
+
+  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+
+  networking.hostName = "vps";
+  networking.useDHCP = true;
+  networking.firewall.allowedTCPPorts = [ 22 ];
+  networking.firewall.allowedUDPPorts = [ 51820 ];
+
+  networking.wireguard.interfaces.wg0 = {
+    ips = [ "10.100.0.1/24" ];
+    listenPort = 51820;
+    privateKeyFile = "/etc/wireguard/wg0-private";
+    generatePrivateKeyFile = true;
+    # Peer keys are bootstrapped after the first deploy, so this list starts empty.
+    peers = [ ];
+  };
+
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+    settings.PermitRootLogin = "prohibit-password";
+  };
+
+  zramSwap.enable = true;
+
+  system.stateVersion = "25.11";
+}
