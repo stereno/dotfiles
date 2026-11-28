@@ -65,17 +65,6 @@
           deadnix.enable = true;
         };
       };
-
-      mkHome =
-        system: modules:
-        home-manager.lib.homeManagerConfiguration {
-          pkgs = import nixpkgs {
-            inherit system overlays;
-            config.allowUnfree = true;
-          };
-          extraSpecialArgs = { inherit inputs; };
-          inherit modules;
-        };
     in
     {
       checks.${system} = {
@@ -112,16 +101,6 @@
             home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
             home-manager.users.user = import ./home;
           }
-        ];
-      };
-
-      homeConfigurations = {
-        core = mkHome "x86_64-linux" [
-          ./home/core.nix
-        ];
-        desktop = mkHome "x86_64-linux" [
-          plasma-manager.homeModules.plasma-manager
-          ./home/desktop.nix
         ];
       };
     };
