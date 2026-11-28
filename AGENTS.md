@@ -1,6 +1,7 @@
 # dotfiles
 
-NixOS and home-manager configuration for one machine. This repository is public on GitHub. Treat every committed byte as published.
+This repository configures NixOS and home-manager for the desktop `dev`, and NixOS for the VPS `vps`.
+This repository is public on GitHub. Treat every committed byte as published.
 
 ## Secrets
 
