@@ -30,6 +30,8 @@ in
         devices = builtins.attrNames peers;
         type = "sendreceive";
         ignorePerms = true;
+        # このオプションを消すだけでは適用済みのパターンが Syncthing に残る。
+        # 消すときは先に空リストで一度適用する。
         ignorePatterns = [
           "// Obsidian: 端末固有で頻繁に更新されるUI状態"
           "(?d)/.obsidian/workspace.json"
