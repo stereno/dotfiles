@@ -1,5 +1,4 @@
 _: {
-  # Tailscale VPN
   services.tailscale = {
     enable = true;
     openFirewall = true;
@@ -16,6 +15,5 @@ _: {
     };
   };
 
-  # Tailscale インターフェースのみ信頼・SSH 許可
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 }

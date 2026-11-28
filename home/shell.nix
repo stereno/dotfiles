@@ -45,7 +45,6 @@ _: {
       nrs = "nixos-rebuild switch --flake ~/dotfiles#$(hostname) --sudo";
       nrt = "nixos-rebuild test --flake ~/dotfiles#$(hostname) --sudo";
 
-      # Git
       gs = "git status";
       ga = "git add";
       gc = "git commit";
@@ -53,10 +52,8 @@ _: {
       gl = "git log --oneline";
       gd = "git diff";
 
-      # AI CLI
       cx = "codex";
 
-      # eza
       ls = "eza";
       ll = "eza -la";
       lt = "eza --tree";

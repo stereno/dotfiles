@@ -8,7 +8,6 @@ in
   # Wayland でも SDDM・XWayland のために必要
   services.xserver.enable = true;
 
-  # Display Manager: SDDM (KDE 標準)
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -18,7 +17,6 @@ in
 
   environment.systemPackages = [ sddm-astronaut ];
 
-  # AppImage サポート
   programs.appimage = {
     enable = true;
     binfmt = true;
@@ -27,7 +25,6 @@ in
   # 外部バイナリ用の動的リンカ互換レイヤー
   programs.nix-ld.enable = true;
 
-  # KDE Plasma 6
   services.desktopManager.plasma6.enable = true;
 
   # SSH 作業中も Plasma のアイドル判定でサスペンドさせない

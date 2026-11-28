@@ -1,12 +1,10 @@
 { config, pkgs, ... }: {
-  # --- パッケージ ---
   home.packages = with pkgs; [
     papirus-icon-theme
     bibata-cursors
     kdePackages.breeze-gtk
   ];
 
-  # --- Plasma (plasma-manager) ---
   programs.plasma = {
     enable = true;
 
@@ -88,7 +86,6 @@
     };
   };
 
-  # --- GTK テーマ ---
   gtk = {
     enable = true;
     theme = {
