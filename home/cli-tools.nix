@@ -62,6 +62,7 @@ in
     herdr # agent-aware terminal multiplexer
     hermesAgent
     nodejs_22
+    proton-pass-cli
     tree
     ghq
   ];
