@@ -5,6 +5,7 @@
     ./desktop.nix
 
     ./tailscale.nix
+    ./openssh.nix
     ./wireguard.nix
     ./syncthing.nix
   ];
