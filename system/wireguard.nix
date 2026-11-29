@@ -24,6 +24,4 @@ in
       fi
     '';
   };
-
-  networking.firewall.trustedInterfaces = [ "wg0" ];
 }
