@@ -17,7 +17,11 @@
   boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
   networking.hostName = "vps";
-  networking.useDHCP = true;
+  # ConoHa has no DHCP, and the static network values are host-local state
+  # (not committed): they live in /etc/systemd/network on the machine itself,
+  # injected at install time. networkd picks them up from there.
+  networking.useDHCP = false;
+  systemd.network.enable = true;
   networking.firewall.allowedTCPPorts = [ 22 ];
   networking.firewall.allowedUDPPorts = [ 51820 ];
 
