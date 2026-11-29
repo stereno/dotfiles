@@ -30,8 +30,13 @@
     listenPort = 51820;
     privateKeyFile = "/etc/wireguard/wg0-private";
     generatePrivateKeyFile = true;
-    # Peer keys are bootstrapped after the first deploy, so this list starts empty.
-    peers = [ ];
+    peers = [
+      {
+        # dev
+        publicKey = "6d2PWKCxMKuqs/6xfhl8EevftSq2wioOTxnioUWuZxo=";
+        allowedIPs = [ "10.100.0.2/32" ];
+      }
+    ];
   };
 
   services.openssh = {
