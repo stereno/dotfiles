@@ -5,6 +5,7 @@
     ./desktop.nix
 
     ./tailscale.nix
+    ./wireguard.nix
     ./syncthing.nix
   ];
 }
