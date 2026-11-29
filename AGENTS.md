@@ -24,10 +24,13 @@ Classify values before committing them.
 These are default classes. The operator may deliberately publish a host-local value. Do not make that decision yourself.
 When a value does not clearly fit one class, stop and ask the operator.
 
-The pre-commit hook runs gitleaks, private-key detection, nixfmt, statix, and deadnix.
-Install it with `direnv allow` or `nix develop -c true` in the repository root.
-Do not bypass the hook with `--no-verify`, `-n`, `SKIP=`, `PRE_COMMIT_ALLOW_NO_CONFIG=`, or `core.hooksPath`.
-When it fails, fix the finding. When gitleaks reports a false positive, stop and ask the operator.
+The git hooks run Betterleaks, actionlint, private-key detection, nixfmt, statix, and deadnix.
+Install them with `direnv allow` or `nix develop -c true` in the repository root.
+The pre-commit hook scans staged changes. The pre-push hook scans commit history.
+Do not bypass the hooks with `--no-verify`, `-n`, `SKIP=`, `PRE_COMMIT_ALLOW_NO_CONFIG=`, or `core.hooksPath`.
+When a hook fails, fix the finding. When Betterleaks reports a false positive, stop and ask the operator.
+Repository-specific Betterleaks configuration lives in `.betterleaks.toml`.
+CI scans the full git history and runs `nix flake check`. If a secret reaches a pushed commit, treat it as exposed and tell the operator immediately.
 
 ## Declarative infrastructure
 

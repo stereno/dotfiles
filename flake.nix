@@ -60,10 +60,47 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
 
+      inherit (pkgs) betterleaks;
+      betterleaksExe = pkgs.lib.getExe betterleaks;
+      betterleaksGitArgs = [
+        "git"
+        "--config"
+        ".betterleaks.toml"
+        "--no-banner"
+        "--redact"
+        "--verbose"
+      ];
+
       preCommit = git-hooks.lib.${system}.run {
         src = ./.;
         hooks = {
-          gitleaks.enable = true;
+          actionlint.enable = true;
+          betterleaks-staged = {
+            enable = true;
+            name = "betterleaks staged diff";
+            description = "Scan staged changes for secrets.";
+            package = betterleaks;
+            entry = betterleaksExe;
+            args = betterleaksGitArgs ++ [
+              "--pre-commit"
+              "--staged"
+            ];
+            pass_filenames = false;
+            stages = [ "pre-commit" ];
+            formatter = false;
+          };
+          betterleaks-history = {
+            enable = true;
+            name = "betterleaks git history";
+            description = "Scan commit history for secrets before pushing.";
+            package = betterleaks;
+            entry = betterleaksExe;
+            args = betterleaksGitArgs ++ [ "." ];
+            pass_filenames = false;
+            always_run = true;
+            stages = [ "pre-push" ];
+            formatter = false;
+          };
           detect-private-keys.enable = true;
           nixfmt.enable = true;
           statix.enable = true;
@@ -74,10 +111,10 @@
     {
       checks.${system} = {
         pre-commit = preCommit;
-        # The gitleaks hook scans only staged changes, which are empty inside
-        # the check sandbox, so scan the whole source tree here.
-        gitleaks = pkgs.runCommand "gitleaks" { } ''
-          ${pkgs.lib.getExe pkgs.gitleaks} dir --no-banner --redact --verbose ${./.}
+        # The staged hook has no staged diff inside the check sandbox, so scan
+        # the source tree here. Git history is covered by the pre-push hook and CI.
+        betterleaks = pkgs.runCommand "betterleaks" { } ''
+          ${betterleaksExe} dir --config ${./.betterleaks.toml} --no-banner --redact --verbose ${./.}
           touch $out
         '';
       };
